@@ -2,11 +2,7 @@ package com.binus.legacystore;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.Date;
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Stream;
 
@@ -25,12 +21,6 @@ public class InvoiceTest {
 
   @BeforeAll
   static void setup() {
-    // Set same date for test data
-    String dateString = "Wed Dec 23 22:04:40 WIB 2026";
-    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEE MMM dd HH:mm:ss z yyyy", Locale.ENGLISH);
-    ZonedDateTime zdt = ZonedDateTime.parse(dateString, formatter);
-    Date fixDate = Date.from(zdt.toInstant());
-
     manager = new OrderManager();
     invoice = new Invoice();
 
@@ -60,14 +50,12 @@ public class InvoiceTest {
     orderCart1.put(102, 2);
     order1 = manager.createOrder(
         1, orderCart1, "CREDIT_CARD", "REGULAR", null, false, null);
-    order1.orderDate = fixDate;
 
     Map<Integer, Integer> orderCart2 = new HashMap<>();
     orderCart2.put(103, 2);
     orderCart2.put(201, 1);
     order2 = manager.createOrder(
         2, orderCart2, "E_WALLET", "EXPRESS", "DISKON10", false, null);
-    order2.orderDate = fixDate;
   }
 
   private static Stream<Arguments> generateInvoiceData() {
@@ -82,7 +70,7 @@ public class InvoiceTest {
     sb1.append("                   INVOICE                          \n");
     sb1.append("====================================================\n");
     sb1.append("Invoice #: INV-1001\n");
-    sb1.append("Date: Wed Dec 23 22:04:40 WIB 2026\n\n");
+    sb1.append("Date: ").append(order1.orderDate).append("\n\n");
     sb1.append("Bill To:\n");
     sb1.append("  customer1.Wijaya\n");
     sb1.append("  alice@example.com\n");
@@ -122,7 +110,7 @@ public class InvoiceTest {
     sb2.append("                   INVOICE                          \n");
     sb2.append("====================================================\n");
     sb2.append("Invoice #: INV-1002\n");
-    sb2.append("Date: Wed Dec 23 22:04:40 WIB 2026\n\n");
+    sb2.append("Date: ").append(order2.orderDate).append("\n\n");
     sb2.append("Bill To:\n");
     sb2.append("  customer2.Santoso\n");
     sb2.append("  bob@example.com\n");
@@ -173,7 +161,7 @@ public class InvoiceTest {
     sb1.append("                  RECEIPT                          \n");
     sb1.append("====================================================\n");
     sb1.append("Receipt #: RCP-1001\n");
-    sb1.append("Date: Wed Dec 23 22:04:40 WIB 2026\n");
+    sb1.append("Date: ").append(order1.orderDate).append("\n");
     sb1.append("Customer: customer1.Wijaya\n");
     sb1.append("----------------------------------------------------\n");
     sb1.append("Laptop Gaming X1 x1 = Rp 1.85E7\n");
@@ -193,7 +181,7 @@ public class InvoiceTest {
     sb2.append("                  RECEIPT                          \n");
     sb2.append("====================================================\n");
     sb2.append("Receipt #: RCP-1002\n");
-    sb2.append("Date: Wed Dec 23 22:04:40 WIB 2026\n");
+    sb2.append("Date: ").append(order2.orderDate).append("\n");
     sb2.append("Customer: customer2.Santoso\n");
     sb2.append("----------------------------------------------------\n");
     sb2.append("Mechanical Keyboard x2 = Rp 2400000.0\n");
