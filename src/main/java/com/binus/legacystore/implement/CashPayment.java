@@ -3,7 +3,7 @@ package com.binus.legacystore.implement;
 import java.math.BigDecimal;
 
 import com.binus.legacystore.contracts.PaymentType;
-import com.binus.legacystore.Customer;
+import com.binus.legacystore.models.Customer;
 import com.binus.legacystore.Logger;
 
 public class CashPayment implements PaymentType {

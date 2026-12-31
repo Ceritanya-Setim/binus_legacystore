@@ -3,7 +3,7 @@ package com.binus.legacystore.enums;
 import java.math.BigDecimal;
 import java.time.Year;
 
-import com.binus.legacystore.Customer;
+import com.binus.legacystore.models.Customer;
 
 public enum Coupon {
   DISKON10(new BigDecimal("0.10")),
@@ -12,7 +12,7 @@ public enum Coupon {
   NEWUSER(new BigDecimal("0.15")) {
     @Override
     public boolean isEligible(Customer customer, Year currentYear) {
-      return customer != null && currentYear.equals(customer.yearJoined);
+      return customer != null && currentYear.equals(customer.getYearJoined());
     }
   },
   VIPONLY(new BigDecimal("0.25")) {
@@ -58,7 +58,7 @@ public enum Coupon {
 
   private static boolean hasCustomerType(Customer customer, String expectedName) {
     return customer != null
-        && customer.customerType != null
-        && expectedName.equalsIgnoreCase(customer.customerType.getName());
+        && customer.getCustomerType() != null
+        && expectedName.equalsIgnoreCase(customer.getCustomerType().getName());
   }
 }
