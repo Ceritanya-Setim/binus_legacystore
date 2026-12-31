@@ -49,6 +49,38 @@ public class Customer {
     return new Builder(id, name, email, customerType);
   }
 
+  public void recordOrder(Order order) {
+    Objects.requireNonNull(order, "Order must not be null");
+    if (getOrderById(order.getId()) != null) {
+      throw new IllegalStateException("Order id " + order.getId() + " already recorded");
+    }
+    this.orderHistory.add(order);
+    this.accountStats.addSpent(order.getTotal());
+  }
+
+  public void reverseOrderAmount(BigDecimal amount) {
+    this.accountStats.subtractSpent(amount);
+  }
+
+  public Order getOrderById(int id) {
+    for (Order order : orderHistory) {
+      if (order.getId() == id) {
+        return order;
+      }
+    }
+    return null;
+  }
+
+  public void changeCustomerType(CustomerType newType) {
+    if (newType == null) {
+      throw new IllegalArgumentException("CustomerType must not be null");
+    }
+    this.customerType = newType;
+    if (!isCorporate()) {
+      this.corporateProfile = null;
+    }
+  }
+
   public void setCorporateProfile(CorporateProfile corporateProfile) {
     if (corporateProfile != null && !isCorporate()) {
       throw new IllegalStateException("CorporateProfile is only allowed for CORPORATE customers");
@@ -211,5 +243,4 @@ public class Customer {
       return customer;
     }
   }
-
 }
