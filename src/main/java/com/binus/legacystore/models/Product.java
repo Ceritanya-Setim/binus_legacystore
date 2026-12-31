@@ -1,18 +1,19 @@
 package com.binus.legacystore.models;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 import com.binus.legacystore.enums.ProductCategory;
 
 public class Product {
-  public final int id;
-  public final String name;
-  public String description;
-  public final ProductCategory category;
-  public Supplier supplier;
-  public final ProductPricing pricing;
-  public final ProductInventory inventory;
-  public boolean featured;
+  private final int id;
+  private final String name;
+  private String description;
+  private final ProductCategory category;
+  private Supplier supplier;
+  private final ProductPricing pricing;
+  private final ProductInventory inventory;
+  private boolean featured;
 
   public Product(int id, String name, BigDecimal price, ProductCategory category, double weight, int stockQuantity) {
     if (id < 0) {
@@ -34,7 +35,79 @@ public class Product {
     this.featured = false;
   }
 
+  public boolean isAvailable() {
+    return this.inventory.isAvailable();
+  }
+
+  public boolean hasStock(int quantity) {
+    return this.inventory.hasStock(quantity);
+  }
+
+  public void decreaseStock(int quantity) {
+    this.inventory.decreaseStock(quantity);
+  }
+
+  public void restock(int quantity) {
+    this.inventory.restock(quantity);
+  }
+
+  public void setDescription(String description) {
+    this.description = Objects.requireNonNullElse(description, "").trim();
+  }
+
+  public void setSupplier(Supplier supplier) {
+    this.supplier = supplier;
+  }
+
+  public void setFeatured(boolean featured) {
+    this.featured = featured;
+  }
+
+  public int getId() {
+    return this.id;
+  }
+
+  public String getName() {
+    return this.name;
+  }
+
+  public String getDescription() {
+    return this.description;
+  }
+
+  public ProductCategory getCategory() {
+    return this.category;
+  }
+
   public String getCategoryLabel() {
     return this.category.getLabel();
+  }
+
+  public Supplier getSupplier() {
+    return this.supplier;
+  }
+
+  public ProductPricing getPricing() {
+    return this.pricing;
+  }
+
+  public ProductInventory getInventory() {
+    return this.inventory;
+  }
+
+  public boolean isFeatured() {
+    return this.featured;
+  }
+
+  public BigDecimal getPrice() {
+    return this.pricing.getPrice();
+  }
+
+  public double getWeight() {
+    return this.inventory.getWeight();
+  }
+
+  public int getStockQuantity() {
+    return this.inventory.getStockQuantity();
   }
 }
