@@ -4,8 +4,10 @@ import java.math.BigDecimal;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import com.binus.legacystore.contracts.CustomerType;
+import com.binus.legacystore.factory.CustomerTypeFactory;
 
 public class Customer {
   private final int id;
@@ -41,6 +43,37 @@ public class Customer {
     this.accountStats = new AccountStats(yearJoined);
     this.notes = "";
     this.referralSource = "";
+  }
+
+  public static Builder builder(int id, String name, String email, String customerType) {
+    return new Builder(id, name, email, customerType);
+  }
+
+  public void setCorporateProfile(CorporateProfile corporateProfile) {
+    if (corporateProfile != null && !isCorporate()) {
+      throw new IllegalStateException("CorporateProfile is only allowed for CORPORATE customers");
+    }
+    this.corporateProfile = corporateProfile;
+  }
+
+  public void setPhoneNumber(String phoneNumber) {
+    this.contactInfo.setPhoneNumber(phoneNumber);
+  }
+
+  public void setAddress(Address address) {
+    this.contactInfo.setAddress(address);
+  }
+
+  public void setActive(boolean active) {
+    this.accountStats.setActive(active);
+  }
+
+  public void setNotes(String notes) {
+    this.notes = Objects.requireNonNullElse(notes, "").trim();
+  }
+
+  public void setReferralSource(String referralSource) {
+    this.referralSource = Objects.requireNonNullElse(referralSource, "").trim();
   }
 
   public int getId() {
@@ -106,4 +139,77 @@ public class Customer {
   public boolean isActive() {
     return this.accountStats.isActive();
   }
+
+  private boolean isCorporate() {
+    return "CORPORATE".equalsIgnoreCase(this.customerType.getName());
+  }
+
+  public static class Builder {
+    private final int id;
+    private final String name;
+    private final String email;
+    private final CustomerType customerType;
+
+    private int yearJoined = Year.now().getValue();
+    private String phoneNumber = "";
+    private Address address;
+    private boolean active = true;
+    private CorporateProfile corporateProfile;
+    private String notes = "";
+    private String referralSource = "";
+
+    private Builder(int id, String name, String email, String customerType) {
+      this.id = id;
+      this.name = name;
+      this.email = email;
+      this.customerType = CustomerTypeFactory.getCustomerType(customerType);
+    }
+
+    public Builder yearJoined(int yearJoined) {
+      this.yearJoined = yearJoined;
+      return this;
+    }
+
+    public Builder phoneNumber(String phoneNumber) {
+      this.phoneNumber = phoneNumber;
+      return this;
+    }
+
+    public Builder address(Address address) {
+      this.address = address;
+      return this;
+    }
+
+    public Builder active(boolean active) {
+      this.active = active;
+      return this;
+    }
+
+    public Builder corporateProfile(CorporateProfile corporateProfile) {
+      this.corporateProfile = corporateProfile;
+      return this;
+    }
+
+    public Builder notes(String notes) {
+      this.notes = notes;
+      return this;
+    }
+
+    public Builder referralSource(String referralSource) {
+      this.referralSource = referralSource;
+      return this;
+    }
+
+    public Customer build() {
+      Customer customer = new Customer(id, name, email, customerType, yearJoined);
+      customer.setPhoneNumber(phoneNumber);
+      customer.setAddress(address);
+      customer.setActive(active);
+      customer.setCorporateProfile(corporateProfile);
+      customer.setNotes(notes);
+      customer.setReferralSource(referralSource);
+      return customer;
+    }
+  }
+
 }
