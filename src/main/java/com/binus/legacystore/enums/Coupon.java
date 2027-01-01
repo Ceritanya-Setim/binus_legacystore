@@ -12,7 +12,7 @@ public enum Coupon {
   NEWUSER(new BigDecimal("0.15")) {
     @Override
     public boolean isEligible(Customer customer, Year currentYear) {
-      return customer != null && currentYear.equals(customer.getYearJoined());
+      return customer != null && currentYear.equals(customer.getAccountStats().getYearJoined());
     }
   },
   VIPONLY(new BigDecimal("0.25")) {
