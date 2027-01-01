@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 import com.binus.legacystore.contracts.PaymentType;
 import com.binus.legacystore.models.Customer;
-import com.binus.legacystore.Logger;
+import com.binus.legacystore.utils.Logger;
 
 public class BankTransferPayment implements PaymentType {
   @Override

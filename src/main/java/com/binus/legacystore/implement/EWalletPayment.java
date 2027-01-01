@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 import com.binus.legacystore.contracts.PaymentType;
 import com.binus.legacystore.models.Customer;
-import com.binus.legacystore.Logger;
+import com.binus.legacystore.utils.Logger;
 
 public class EWalletPayment implements PaymentType {
 
@@ -12,7 +12,7 @@ public class EWalletPayment implements PaymentType {
 
   @Override
   public boolean processPayment(Customer customer, BigDecimal amount, Logger logger) {
-    logger.log("Handling E_WALLET payment of Rp " + amount + " for " + customer);
+    logger.log("Handling E_WALLET payment of Rp " + amount + " for " + customer.getName());
     if (amount.compareTo(LIMIT) > 0) {
       logger.log("Amount exceeds e-wallet limit");
       return false;
